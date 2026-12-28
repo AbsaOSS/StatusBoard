@@ -7,10 +7,12 @@
 # URL:
 # http://localhost:4200
 
-ARG BASE_IMAGE=nginx
+ARG BASE_IMAGE=nginx:1.31.11-alpine-slim
 
 FROM $BASE_IMAGE
 LABEL org.opencontainers.image.authors="ABSA"
+
+RUN apk upgrade --no-cache
 
 # Project should be build locally by running `npm run build`
 COPY ./ui/dist/ui/browser/ /usr/share/nginx/html
